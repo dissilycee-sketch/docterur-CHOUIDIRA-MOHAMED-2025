@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منصة التحدي التكنولوجي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a2d9d6a6f2.js" crossorigin="anonymous"></script>
+<style>
+body {
+  font-family: 'Amiri', serif;
+  background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.page {
+  display: none;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+.page.active { display: flex; }
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 25px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+.glass-card input, select {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+button {
+  background: linear-gradient(90deg, gold, orange);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 25px;
+  margin-top: 15px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { transform: scale(1.05); }
+
+/* ✅ صفحة الشهادة */
+.certificate-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px solid gold;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  color: gold;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+.cert-buttons button { margin: 10px; }
+
+/* ⚡ رسالة الروبوت */
+.robot-message {
+  position: fixed;
+  bottom: -200px;
+  right: 15px;
+  background: rgba(30, 30, 30, 0.9);
+  border: 2px solid gold;
+  border-radius: 12px;
+  padding: 15px 20px;
+  max-width: 350px;
+  text-align: right;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  font-size: 1.3em;
+  line-height: 1.4em;
+  opacity: 0;
+  transition: all 0.8s ease-in-out;
+  z-index: 9999;
+  background-image: linear-gradient(to right, #ffce00, #ff8800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+.robot-message.show {
+  bottom: 40px;
+  opacity: 1;
+}
+
+/* تذييل */
+footer {
+  margin-top: 40px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- الصفحة الأولى -->
+<section id="page-info" class="page active">
+  <div class="glass-card">
+    <h1>💡 منصة التحدي التكنولوجي 💡</h1>
+    <input type="text" id="student-name" placeholder="الاسم واللقب">
+    <input type="text" id="student-class" placeholder="القسم">
+    <select id="student-level">
+      <option value="">اختر المستوى</option>
+      <option value="1">السنة الأولى ثانوي</option>
+      <option value="2">السنة الثانية تقني رياضي</option>
+    </select>
+    <button onclick="nextPage('page-info','page-select')">التالي</button>
+  </div>
+</section>
+
+<!-- اختيار التحدي -->
+<section id="page-select" class="page">
+  <div class="glass-card">
+    <h2>🏆 اختر التحدي</h2>
+    <select id="challenge-choice">
+      <option value="">اختر التحدي</option>
+      <option value="masaa">المسعى التكنولوجي</option>
+      <option value="a0">تحليل A0</option>
+      <option value="fast">تحليل FAST</option>
+      <option value="institution">المخطط المحيطي للمؤسسة الإنتاجية</option>
+      <option value="value">تحليل القيمة</option>
+      <option value="function">التحليل الوظيفي</option>
+    </select>
+    <button onclick="startChallenge()">ابدأ التحدي</button>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section id="page-quiz" class="page">
+  <div class="glass-card">
+    <h2 id="challenge-title"></h2>
+    <div id="question-box" class="question-box"></div>
+    <div id="answers" class="answers"></div>
+    <button id="next-btn" onclick="nextQuestion()">السؤال التالي</button>
+  </div>
+</section>
+
+<!-- الشهادة -->
+<section id="page-certificate" class="page">
+  <div class="certificate-box">
+    <h2>🏅 شهادة إنجاز التحدي</h2>
+    <p id="cert-name"></p>
+    <p id="cert-challenge"></p>
+    <p id="cert-score"></p>
+    <p id="cert-feedback"></p>
+    <div class="cert-buttons">
+      <button onclick="retryChallenge()">🔁 إعادة التحدي</button>
+      <button onclick="restart()">🏠 العودة للرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- 💬 الرسالة الاستفزازية -->
+<div id="robot-message" class="robot-message"></div>
+
+<footer>DESIGNED BY DR CHOUIDIRA MOHAMED</footer>
+<script src="script.js"></script>
+</body>
+</html>

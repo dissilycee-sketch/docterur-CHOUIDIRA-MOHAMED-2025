@@ -1,0 +1,106 @@
+body {
+  font-family: 'Amiri', serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #001f3f, #003366);
+  color: #fff;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  padding: 30px;
+}
+
+.page.active {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  margin: 30px auto;
+  max-width: 500px;
+}
+
+.title {
+  font-size: 2em;
+  color: gold;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1.1em;
+  text-align: center;
+}
+
+button {
+  background: gold;
+  color: black;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.question-box {
+  font-size: 1.3em;
+  margin-bottom: 15px;
+}
+
+.answers button {
+  background: #fff;
+  color: #000;
+  margin: 5px;
+  width: 90%;
+}
+
+footer {
+  color: #aaa;
+  margin: 20px 0;
+}
+
+/* لون الكتابة في الشهادة */
+#page-result p {
+  color: gold;
+  font-size: 1.3em;
+}
+
+/* الرسالة المستفزة */
+.challenge-message {
+  position: fixed;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(45deg, #FFD700, #E6B800);
+  color: #000000;
+  font-family: 'Amiri', serif;
+  font-size: 1.6em;
+  font-weight: bold;
+  text-align: center;
+  padding: 25px 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  transition: top 0.8s ease-in-out;
+  border: 2px solid #000;
+}
+
+/* عند الظهور */
+.challenge-message.show {
+  top: 30px;
+}
